@@ -15,7 +15,7 @@ const initialForm = {
   salary: ''
 }
 
-function Employees() {
+function Employees({ token }: { token: string }) {
   const [employees, setEmployees] = useState<Employee[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -28,7 +28,7 @@ function Employees() {
     try {
       setLoading(true)
       setError('')
-      const response = await fetch('http://localhost:8080/api/employees')
+      const response = await fetch('http://172.22.51.232:8081/api/employees', { headers: { Authorization: `Bearer ${token}` } })
       if (!response.ok) throw new Error()
       setEmployees(await response.json())
     } catch {
@@ -48,11 +48,11 @@ function Employees() {
     try {
       const response = await fetch(
         editingId
-          ? `http://localhost:8080/api/employees/${editingId}`
-          : 'http://localhost:8080/api/employees',
+          ? `http://172.22.51.232:8081/api/employees/${editingId}`
+          : 'http://172.22.51.232:8081/api/employees',
         {
           method: editingId ? 'PUT' : 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
           body: JSON.stringify({
             ...form,
             salary: Number(form.salary)
@@ -88,8 +88,8 @@ function Employees() {
 
     try {
       const response = await fetch(
-        `http://localhost:8080/api/employees/${id}`,
-        { method: 'DELETE' }
+        `http://172.22.51.232:8081/api/employees/${id}`,
+        { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } }
       )
 
       if (!response.ok) throw new Error()

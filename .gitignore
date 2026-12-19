@@ -31,3 +31,13 @@ venv/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Database backups and sensitive data
+backups/
+*.sql
+*.sql.gz
+*.sql.tmp
+
+# Local source backups
+*.backup
+*.bak
