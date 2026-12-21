@@ -1,6 +1,16 @@
+import Attendance from './Attendance'
 
 import Employees from './Employees'
 import CompanyEmployees from './CompanyEmployees'
+import Analytics from './Analytics'
+import Projects from './Projects'
+import CRM from './CRM'
+import Finance from './Finance'
+import Copilot from './Copilot'
+import Organizations from './Organizations'
+import SettingsPage from './Settings'
+import Notifications from './Notifications'
+import Dashboard from './Dashboard'
 import Login from './Login'
 import { useState } from 'react'
 import {
@@ -15,6 +25,7 @@ type User = {
   name: string
   email: string
   token: string
+  role: string
 }
 
 const SESSION_KEY = 'nexus_one_user'
@@ -45,6 +56,7 @@ function App() {
           name: parsed.name,
           email: parsed.email,
           token: parsed.token,
+          role: 'role' in parsed && typeof parsed.role === 'string' ? parsed.role : 'VIEWER',
         }
       }
     } catch {
@@ -74,6 +86,7 @@ function App() {
     { name: 'Dashboard', icon: LayoutDashboard },
     { name: 'Organizations', icon: Building2 },
     { name: 'Employees', icon: Users },
+    { name: 'Attendance', icon: Activity },
     { name: 'Company Employees', icon: Building2 },
     { name: 'Projects', icon: BriefcaseBusiness },
     { name: 'CRM', icon: Contact },
@@ -116,11 +129,11 @@ function App() {
 
         <div className="sidebar-bottom">
           <div className="admin-avatar">
-            {user.name.charAt(0).toUpperCase()}
+            H
           </div>
           <div>
-            <strong>{user.name}</strong>
-            <small>{user.email}</small>
+            <strong>Hemant Gayake</strong>
+            <small>hemantgayake@gmail.com</small>
           </div>
         </div>
       </aside>
@@ -146,7 +159,7 @@ function App() {
             <Bell size={21} />
             <div className="profile">
               <div className="admin-avatar">
-                {user.name.charAt(0).toUpperCase()}
+                H
               </div>
               <ChevronDown size={16} />
             </div>
@@ -158,11 +171,15 @@ function App() {
         </header>
 
         <section className="content">
-          {active === 'Employees' ? (
-            <Employees token={user.token} />
+          {active === 'Dashboard' ? (<Dashboard token={user.token} userName={user.name} />) : active === 'Organizations' ? (<Organizations token={user.token} role={user.role} />) : active === 'Employees' ? (
+            <Employees token={user.token} role={user.role} />
+          ) : active === 'Projects' ? (<Projects token={user.token} role={user.role} />) : active === 'CRM' ? (<CRM token={user.token} role={user.role} />) : active === 'Finance' ? (<Finance token={user.token} role={user.role} />) : active === 'AI Copilot' ? (<Copilot token={user.token} />) : active === 'Attendance' ? (
+            <Attendance token={user.token} role={user.role} />
           ) : active === 'Company Employees' ? (
             <CompanyEmployees token={user.token} />
-          ) : (
+            ) : active === 'Notifications' ? (<Notifications token={user.token} />) : active === 'Settings' ? (<SettingsPage user={user} onUpdateUser={handleLogin} onLogout={handleLogout} />) : active === 'Analytics' ? (
+              <Analytics token={user.token} />
+          ) : ( 
             <>
               <div className="welcome">
                 <div>

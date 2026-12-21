@@ -6,6 +6,7 @@ interface LoginProps {
     name: string
     email: string
     token: string
+    role: string
   }) => void
 }
 
@@ -26,7 +27,7 @@ function Login({ onLogin }: LoginProps) {
       const endpoint = isRegister ? 'register' : 'login'
 
       const response = await fetch(
-        `http://172.22.51.232:8081/api/auth/${endpoint}`,
+        `http://localhost:8080/api/auth/${endpoint}`,
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -48,6 +49,7 @@ function Login({ onLogin }: LoginProps) {
         name: data.name,
         email: data.email,
         token: data.token,
+        role: data.role ?? 'VIEWER',
       })
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong')

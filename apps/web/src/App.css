@@ -335,3 +335,4 @@ button,input{font:inherit}button{cursor:pointer}
     font-size: 12px;
   }
 }
+button:disabled{opacity:.45;cursor:not-allowed}

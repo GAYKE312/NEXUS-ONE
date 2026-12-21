@@ -15,7 +15,9 @@ const initialForm = {
   salary: ''
 }
 
-function Employees({ token }: { token: string }) {
+function Employees({ token, role }: { token: string; role: string }) {
+  const canEdit = role === 'ADMIN' || role === 'HR'
+  const canDelete = role === 'ADMIN'
   const [employees, setEmployees] = useState<Employee[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -28,7 +30,7 @@ function Employees({ token }: { token: string }) {
     try {
       setLoading(true)
       setError('')
-      const response = await fetch('http://172.22.51.232:8081/api/employees', { headers: { Authorization: `Bearer ${token}` } })
+      const response = await fetch('http://localhost:8080/api/employees', { headers: { Authorization: `Bearer ${token}` } })
       if (!response.ok) throw new Error()
       setEmployees(await response.json())
     } catch {
@@ -48,8 +50,8 @@ function Employees({ token }: { token: string }) {
     try {
       const response = await fetch(
         editingId
-          ? `http://172.22.51.232:8081/api/employees/${editingId}`
-          : 'http://172.22.51.232:8081/api/employees',
+          ? `http://localhost:8080/api/employees/${editingId}`
+          : 'http://localhost:8080/api/employees',
         {
           method: editingId ? 'PUT' : 'POST',
           headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
@@ -88,7 +90,7 @@ function Employees({ token }: { token: string }) {
 
     try {
       const response = await fetch(
-        `http://172.22.51.232:8081/api/employees/${id}`,
+        `http://localhost:8080/api/employees/${id}`,
         { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } }
       )
 
@@ -119,7 +121,7 @@ function Employees({ token }: { token: string }) {
         Manage your company employees
       </p>
 
-      <button onClick={() => {
+      <button disabled={!canEdit} onClick={() => {
         if (showForm) closeForm()
         else {
           setEditingId(null)
@@ -189,11 +191,11 @@ function Employees({ token }: { token: string }) {
                     <td>{employee.department}</td>
                     <td>₹{employee.salary}</td>
                     <td>
-                      <button onClick={() => editEmployee(employee)}
+                      <button onClick={() => editEmployee(employee)} disabled={!canEdit}
                         style={{ marginRight: 8, padding: '6px 10px', cursor: 'pointer' }}>
                         Edit
                       </button>
-                      <button onClick={() => deleteEmployee(employee.id)}
+                      <button onClick={() => deleteEmployee(employee.id)} disabled={!canDelete}
                         style={{ padding: '6px 10px', color: 'white', background: '#dc3545', border: 0, borderRadius: 5, cursor: 'pointer' }}>
                         Delete
                       </button>
